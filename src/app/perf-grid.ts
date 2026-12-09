@@ -101,7 +101,7 @@ function buildLegacyColumns(): ColDef<SkuRow>[] {
         return badge;
       },
     },
-    { field: 'warehouse', headerName: 'Warehouse', width: 108 },
+    { field: 'warehouse', headerName: 'Warehouse', width: 124 },
     {
       field: 'price',
       headerName: 'Price',
@@ -165,7 +165,7 @@ function buildOptimizedColumns(): ColDef<SkuRow>[] {
     { field: 'sku', headerName: 'SKU', width: 120, pinned: 'left' },
     { field: 'product', headerName: 'Product', minWidth: 190, flex: 1.4 },
     { field: 'category', headerName: 'Category', width: 130 },
-    { field: 'warehouse', headerName: 'Warehouse', width: 108 },
+    { field: 'warehouse', headerName: 'Warehouse', width: 124 },
     {
       field: 'price',
       headerName: 'Price',
@@ -279,7 +279,7 @@ export class PerfGrid implements AfterViewInit, OnDestroy {
     if (!this.api) return 0;
     const t0 = performance.now();
     if (this.activeMode === 'after') {
-      this.api.applyTransactionAsync({ update: updatedRows });
+      this.api.applyTransaction({ update: updatedRows });
     } else {
       // Classic unoptimized pattern: replacing entire rowData array without getRowId
       this.api.setGridOption('rowData', fullRows.slice());
@@ -317,7 +317,7 @@ export class PerfGrid implements AfterViewInit, OnDestroy {
       rowData: rows,
       getRowId: isAfter ? (p) => p.data.sku : undefined,
       animateRows: !isAfter,
-      asyncTransactionWaitMillis: isAfter ? 50 : undefined,
+      cacheQuickFilter: isAfter,
       quickFilterText: untracked(() => this.quickFilter()),
       isExternalFilterPresent: () => untracked(() => this.activeCategory()) !== 'All',
       doesExternalFilterPass: (node) => {

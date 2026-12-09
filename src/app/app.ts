@@ -103,6 +103,7 @@ export class App implements OnInit, OnDestroy {
   private fpsWindowStart = 0;
   private longTaskObserver?: PerformanceObserver;
   private benchmarkTimer?: number;
+  private searchTimer?: number;
   private datasetGenerationId = 0;
   private mediaQuery?: MediaQueryList;
 
@@ -138,6 +139,7 @@ export class App implements OnInit, OnDestroy {
     this.mediaQuery?.removeEventListener('change', this.onMediaChange);
     if (this.streamTimer) clearInterval(this.streamTimer);
     if (this.benchmarkTimer) clearTimeout(this.benchmarkTimer);
+    if (this.searchTimer) clearTimeout(this.searchTimer);
     if (this.rafId) cancelAnimationFrame(this.rafId);
     this.longTaskObserver?.disconnect();
   }
@@ -251,7 +253,10 @@ export class App implements OnInit, OnDestroy {
 
   protected onSearchInput(event: Event): void {
     const val = (event.target as HTMLInputElement).value;
-    this.quickFilter.set(val);
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchTimer = window.setTimeout(() => {
+      this.quickFilter.set(val);
+    }, 120);
   }
 
   protected setCategory(cat: CategoryName | 'All'): void {

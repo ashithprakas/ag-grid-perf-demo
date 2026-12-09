@@ -237,7 +237,7 @@ export function computeSpeedup(before: ModeSnapshot, after: ModeSnapshot): Bench
   const beforeP95Ms = before.p95Ms;
   const afterP95Ms = after.p95Ms;
 
-  if (beforeMedianMs <= 0 || afterMedianMs <= 0) {
+  if (beforeMedianMs <= 0) {
     return {
       beforeMedianMs,
       afterMedianMs,
@@ -248,8 +248,10 @@ export function computeSpeedup(before: ModeSnapshot, after: ModeSnapshot): Bench
     };
   }
 
-  const speedupPct = Number((((beforeMedianMs - afterMedianMs) / beforeMedianMs) * 100).toFixed(1));
-  const speedupFactor = Number((beforeMedianMs / afterMedianMs).toFixed(1));
+  const safeAfter = Math.max(afterMedianMs, 0.05);
+  const rawPct = ((beforeMedianMs - safeAfter) / beforeMedianMs) * 100;
+  const speedupPct = Number(Math.max(-999, Math.min(99.9, rawPct)).toFixed(1));
+  const speedupFactor = Number((beforeMedianMs / safeAfter).toFixed(1));
 
   return {
     beforeMedianMs,

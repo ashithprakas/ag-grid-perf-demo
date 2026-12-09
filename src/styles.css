@@ -141,6 +141,7 @@ select {
 }
 
 .controls select {
+  min-width: 110px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 4px;
@@ -295,6 +296,10 @@ select {
   color: var(--accent);
   text-decoration: underline;
   cursor: pointer;
+}
+
+.export-btn {
+  margin-left: auto;
 }
 
 /* Grid containment & isolation (Modern Web Guidance) */

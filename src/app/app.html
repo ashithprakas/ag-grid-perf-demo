@@ -59,19 +59,19 @@
 
     <label>
       Rows
-      <select [value]="rowTarget()" (change)="onRowTargetChange($event)">
-        <option [value]="10000">10,000</option>
-        <option [value]="25000">25,000</option>
-        <option [value]="50000">50,000</option>
+      <select (change)="onRowTargetChange($event)">
+        <option value="10000" [selected]="rowTarget() === 10000">10,000</option>
+        <option value="25000" [selected]="rowTarget() === 25000">25,000</option>
+        <option value="50000" [selected]="rowTarget() === 50000">50,000</option>
       </select>
     </label>
 
     <label>
       Stream
-      <select [value]="streamRate()" (change)="onStreamRateChange($event)">
-        <option [value]="100">100 rows / 250 ms</option>
-        <option [value]="250">250 rows / 250 ms</option>
-        <option [value]="500">500 rows / 250 ms</option>
+      <select (change)="onStreamRateChange($event)">
+        <option value="100" [selected]="streamRate() === 100">100 rows / 250 ms</option>
+        <option value="250" [selected]="streamRate() === 250">250 rows / 250 ms</option>
+        <option value="500" [selected]="streamRate() === 500">500 rows / 250 ms</option>
       </select>
     </label>
 
@@ -122,7 +122,7 @@
         } @else if (manualPaused()) {
           Paused
         } @else {
-          Streaming ({{ totalTicks() }} ticks)
+          Streaming ({{ totalTicks() === 1 ? '1 tick' : totalTicks() + ' ticks' }})
         }
       </span>
     </div>
@@ -179,7 +179,7 @@
       }
     </div>
 
-    <button type="button" class="linkbtn" (click)="exportCsv()">Export CSV</button>
+    <button type="button" class="btn export-btn" (click)="exportCsv()">Export CSV</button>
   </section>
 
   <!-- Hero Virtualized Data Grid -->
@@ -208,7 +208,7 @@
       <tbody>
         <tr>
           <td><code>setGridOption('rowData', fullCopy)</code> on every tick</td>
-          <td><code>applyTransactionAsync(&#123; update: deltaRows &#125;)</code></td>
+          <td><code>applyTransaction(&#123; update: deltaRows &#125;)</code> + <code>cacheQuickFilter: true</code></td>
           <td>Touches only the 100–500 changed rows per 250 ms instead of re-indexing all 50,000 rows</td>
         </tr>
         <tr>

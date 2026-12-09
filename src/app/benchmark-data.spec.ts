@@ -78,5 +78,12 @@ describe('benchmark-data', () => {
     );
     expect(cmp.speedupPct).toBe(90);
     expect(cmp.speedupFactor).toBe(10);
+
+    const subMsCmp = computeSpeedup(
+      { samples: [30], medianMs: 30, p95Ms: 30, avgFps: 20 },
+      { samples: [0], medianMs: 0, p95Ms: 0.1, avgFps: 60 },
+    );
+    expect(subMsCmp.speedupPct).toBeGreaterThan(99);
+    expect(subMsCmp.speedupFactor).toBeGreaterThan(1);
   });
 });

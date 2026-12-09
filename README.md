@@ -1,5 +1,7 @@
 # Angular 22 + AG Grid 50k-Row Performance Rescue Demo
 
+**Live Demo:** https://ashithprakas.github.io/ag-grid-perf-demo/
+
 Interactive before-vs-after benchmark built with Angular 22 (zoneless `OnPush`) and AG Grid Community 36, demonstrating how rescuing naive grid patterns eliminates UI stalls on a 50,000-row live streaming dataset.
 
 ## What It Compares (Measured Live in Your Browser)
